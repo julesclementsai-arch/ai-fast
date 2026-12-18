@@ -1,6 +1,14 @@
 # ai-fast
 Python FastAP
 
+## Setup
+
+Install runtime dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
 ## GitHub Actions quality and security
 
 Repository automation is configured with:

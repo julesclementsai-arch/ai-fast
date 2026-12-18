@@ -74,6 +74,5 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/gitleaks/gitleaks/master/install.sh | sh -s -- -b /usr/local/bin
 
       - name: Run Gitleaks
-        continue-on-error: true
         run: gitleaks detect --source . --no-git --redact
 
