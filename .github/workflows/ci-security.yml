@@ -70,9 +70,9 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Install Gitleaks
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/gitleaks/gitleaks/master/install.sh | sh -s -- -b /usr/local/bin
+        run: docker pull ghcr.io/gitleaks/gitleaks:latest
 
       - name: Run Gitleaks
-        run: gitleaks detect --source . --no-git --redact
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest detect --source=/repo --no-git --redact
 
